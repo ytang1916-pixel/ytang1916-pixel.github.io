@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patrolsnow Delicate - 梦幻猫舍选猫页面</title>
+    <!-- 引入 Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 React, ReactDOM, 和 Babel -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <!-- Tailwind 配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    // 自定义调色板，确保 Tailwind 能够识别
+                    colors: {
+                        'bg-dark': '#2A2A2A',
+                        'bg-card': '#383838',
+                        'bg-header-footer': '#1A1A1A',
+                        'accent-light': '#D4D4D4',
+                        'accent-ice': '#B0C4DE',
+                        'text-white': '#FFFFFF',
+                        'text-dark': '#1A1A1A',
+                        'status-available-bg': '#B0C4DE',
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+<body>
+    <!-- React 挂载点 -->
+    <div id="root"></div>
+
+    <!-- 所有的 React/JSX 代码都放在这里，使用 type="text/babel" -->
+    <script type="text/babel">
+        const { useState, useEffect, useRef } = React;
+
+        // 调色板定义 (必须与 Tailwind 配置中的保持一致)
+        const Palette = {
+            BG_DARK: '#2A2A2A', // 主背景深灰
+            BG_CARD: '#383838', // 卡片背景中灰
+            BG_HEADER_FOOTER: '#1A1A1A', // 头部/底部最深黑灰
+            ACCENT_LIGHT: '#D4D4D4', // 主强调色/边框（银色）
+            ACCENT_ICE: '#B0C4DE', // 冰雪辅助色
+            TEXT_WHITE: '#FFFFFF', // 纯白文字
+            TEXT_DARK: '#1A1A1A', // 按钮文字用深色
+            STATUS_AVAILABLE_BG: '#B0C4DE', // 可预定背景
+        };
+
+        const App = () => {
+            const [selectedKitten, setSelectedKitten] = useState(null);
+            const [copied, setCopied] = useState(false);
+            const snowRef = useRef(null);
+            
+            const litterInfo = {
+                litterName: "2025秋季繁育",
+                father: "Jean (n 21 33)",
+                mother: "Nakisha (n 21 33 09)",
+                birthDate: "2025-07-18",
+                fatherImage: "https://i.imgur.com/zCGuizV.jpeg", 
+                motherImage: "https://i.imgur.com/0Nvrih6.jpeg",
+            };
+
+            const kittens = [
+                {
+                    id: 1,
+                    name: "吉赛尔 (Giselle)",
+                    gender: "妹妹",
+                    breed: "蓝色涅瓦色 a 21 33",
+                    price: "¥ 10000",
+                    status: "available",
+                    features: ["聪明机敏", "性格乖巧", "好奇宝宝"],
+                    scores: {
+                        structure: 3, 
+                        body: 4,      
+                        eyes: 5,      
+                    },
+                    grade: "宠物级", 
+                    gradeStyle: 'pet', 
+                    description: "吉赛尔最大的特色就是她的眼睛非常的蓝，是同窝中最蓝的，在阳光下像一颗闪闪发光的蓝宝石。吉赛尔从睁开眼睛就是窝里的大姐大，也是最聪明的一只，最先学会舔毛、上厕所、断奶开食，同窝里永远是她最先发现新事物也是她最先学会玩耍新玩具。吉赛尔拥有很强的好奇心，同时也会相比其他小猫咪更加谨慎，这让她看起来会有一点慢热，但是这丝毫不影响她对人类的喜爱，但是我认为她的性格可能更加适合作为一个独宠宝宝去单猫家庭，或者二猫家庭，这样她面对人类更加不会藏起她想要被抱抱的心思。",
+                    image: "https://i.imgur.com/GZaiq5K.jpeg",
+                    gallery: [
+                        "https://placehold.co/800x1200/B0C4DE/2A2A2A?text=吉赛尔+-+全身照+1", 
+                        "https://placehold.co/800x600/4B5563/D1D5DB?text=吉赛尔+-+互动+2",
+                        "https://placehold.co/800x800/6B7280/FFFFFF?text=吉赛尔+-+可爱特写+3",
+                        "https://placehold.co/800x1000/374151/9CA3AF?text=吉赛尔+-+玩耍中+4",
+                        "https://placehold.co/800x500/1A1A1A/FFFFFF?text=吉赛尔+-+睡姿+5",
+                    ],
+                },
+                {
+                    id: 2,
+                    name: "贾斯伯 (Jasper)", 
+                    gender: "弟弟",
+                    breed: "蓝色涅瓦色 a 21 33",
+                    price: "¥ 16,000", 
+                    status: "reserved",
+                    features: ["包子脸", "摩托车", "老实好猫", "大体型"], 
+                    scores: {
+                        structure: 4.5,
+                        body: 5.0,
+                        eyes: 4.0,
+                    },
+                    grade: "繁育级", 
+                    gradeStyle: 'breeding', 
+                    description: "Jasper的头版结构非常优秀，它拥有一个大脑袋，宽阔的耳距，优秀的侧面，以及一个非常厚实圆润的嘴套。有些可惜的是他的眼色素相比其他三只小猫略显逊色，所以本可以稳居繁育级，可以冲刺赛级的他掉到了繁育级。Jasper性格非常可爱亲人，是四只猫中开的最响的一辆“摩托车”，只要一看到人便会马上跳到腿上求抱抱，他的胃口也非常好，什么都吃的垃圾桶，性格也是非常温顺没有脾气。Jasper适合各种家庭，但是他需要足够的活动空间来释放他的精力。", 
+                    image: "https://i.imgur.com/cDN5oWt.jpeg",
+                    gallery: [
+                        "https://placehold.co/800x1000/B0C4DE/2A2A2A?text=贾斯伯+-+正面+1", 
+                        "https://placehold.co/800x500/4B5563/D1D5DB?text=贾斯伯+-+侧颜+2", 
+                        "https://placehold.co/800x1200/6B7280/FFFFFF?text=贾斯伯+-+发呆+3", 
+                    ],
+                },
+                {
+                    id: 3,
+                    name: "欧文 (Owen)", 
+                    gender: "弟弟", 
+                    breed: "蓝色涅瓦色 a 21 33", 
+                    price: "¥ 18,000", 
+                    status: "available",
+                    features: ["赛级体态", "宝石蓝眼","亲人爱撒娇","不挑食宝宝"], 
+                    scores: {
+                        structure: 4.0,
+                        body: 5.0,
+                        eyes: 5.0,
+                    },
+                    grade: "繁育级", 
+                    gradeStyle: 'breeding', 
+                    description: "欧文拥有令人惊叹的赛级品相，体型完美，肌肉健壮，圆润的头版结合了浓郁的宝石蓝色眼色素，在同胎中脱颖而出。他的得分项中，体型和眼色素都获得了满分5.0。由于大体型、大头版给他的五官带来很大的成长空间，未来的发展将会很有潜力。欧文性格极其亲人，是最爱撒娇和粘人的小绅士，走路姿态沉稳优雅，未来将是一个体态非常健壮的公猫。", 
+                    image: "https://i.imgur.com/xpyEmnW.jpeg",
+                    gallery: [
+                        "https://placehold.co/800x1000/0000FF/FFFFFF?text=欧文+-+赛级体态+1", 
+                        "https://placehold.co/800x700/000080/FFFFFF?text=欧文+-+蓝眼特写+2", 
+                        "https://placehold.co/800x900/1E90FF/FFFFFF?text=欧文+-+玩耍+3", 
+                        "https://placehold.co/800x600/4169E1/FFFFFF?text=欧文+-+甜美侧脸+4", 
+                    ],
+                },
+                {
+                    id: 4,
+                    name: "莫妮卡 (Monica)", 
+                    gender: "妹妹",
+                    breed: "海豹涅瓦色 n 21 33", 
+                    price: "¥ 27,000", 
+                    status: "available",
+                    features: ["顶配头版", "血统优秀", "温柔妹宝"], 
+                    scores: {
+                        structure: 5.0,
+                        body: 5.0,
+                        eyes: 5.0,
+                    },
+                    grade: "赛级", 
+                    gradeStyle: 'show', 
+                    description: "莫妮卡是本窝次唯一一只海豹涅瓦色，三项评分全部获得满分，展现了极其优秀的品相。她拥有完美的头版，宽阔的骨架，以及深邃的眼色素。莫妮卡的性格对人类充满温柔，是标准的“猫德天花板”，由于她性格非常老实，所以适合各种宠物家庭，但如果家中有很强势的猫咪，她可能会变得内向且掩藏对人类的喜爱。", 
+                    image: "https://i.imgur.com/Rx8JuYk.jpeg",
+                    gallery: [
+                        "https://placehold.co/800x1000/FFD700/2A2A2A?text=莫妮卡+-+女王照+1", 
+                        "https://placehold.co/800x700/DAA520/2A2A2A?text=莫妮卡+-+侧卧+2", 
+                        "https://placehold.co/800x900/B8860B/FFFFFF?text=莫妮卡+-+特写+3", 
+                        "https://placehold.co/800x600/CCCC00/2A2A2A?text=莫妮卡+-+玩耍+4", 
+                    ],
+                }
+            ];
+
+            const wechatId = "patrolsnowcat";
+
+            const handleKittenSelect = (kitten) => {
+                setSelectedKitten(kitten);
+            };
+
+            const copyToClipboard = () => {
+                const el = document.createElement('textarea');
+                el.value = wechatId;
+                document.body.appendChild(el);
+                el.select();
+                // 使用 document.execCommand('copy') 确保兼容性
+                document.execCommand('copy'); 
+                document.body.removeChild(el);
+                
+                setCopied(true);
+                setTimeout(() => setCopied(false), 2000);
+            };
+
+            const getStatusBadge = (status) => {
+                const badgeColor = Palette.STATUS_AVAILABLE_BG;
+                const textColor = Palette.TEXT_DARK;
+                const borderColor = Palette.TEXT_DARK;
+
+                switch(status) {
+                    case 'available':
+                        return <span className={`pixel-font-strict bg-[${badgeColor}] text-[${textColor}] px-2 py-0.5 text-xs font-extrabold border-2 border-[${borderColor}]`}>✨ 待预定</span>;
+                    case 'reserved':
+                        return <span className="pixel-font-strict bg-yellow-400 text-[#2A2A2A] px-2 py-0.5 text-xs font-extrabold border-2 border-[#2A2A2A]">🔒 已预定</span>;
+                    case 'sold':
+                        return <span className="pixel-font-strict bg-gray-400 text-[#2A2A2A] px-2 py-0.5 text-xs font-extrabold border-2 border-[#2A2A2A]">🏡 已去新家</span>;
+                    default:
+                        return null;
+                }
+            };
+            
+            const getGradeClass = (gradeStyle) => {
+                switch (gradeStyle) {
+                    case 'pet':
+                        return `bg-[${Palette.BG_HEADER_FOOTER}] text-[${Palette.ACCENT_ICE}] border-[${Palette.ACCENT_ICE}]`; 
+                    case 'breeding':
+                        return `bg-[${Palette.BG_HEADER_FOOTER}] text-[#FFD700] border-[#FFD700]`;
+                    case 'show':
+                        return `bg-[${Palette.BG_HEADER_FOOTER}] text-[#E95757] border-[#E95757]`;
+                    default:
+                        return 'bg-gray-700 text-white border-gray-500';
+                }
+            };
+
+            useEffect(() => {
+                const snowContainer = snowRef.current;
+                if (!snowContainer) return;
+
+                const numberOfSnowflakes = 100;
+                for (let i = 0; i < numberOfSnowflakes; i++) {
+                    const snowflake = document.createElement('div');
+                    snowflake.classList.add('snow');
+                    snowflake.style.left = `${Math.random() * 100}vw`;
+                    snowflake.style.top = `${Math.random() * 100}vh`; 
+                    snowflake.style.opacity = `${Math.random() * 0.4 + 0.6}`; 
+                    snowflake.style.fontSize = `${Math.random() * 6 + 4}px`; // 4-10px 大小
+                    snowContainer.appendChild(snowflake);
+                }
+
+                return () => {
+                    if (snowContainer) {
+                        snowContainer.innerHTML = '';
+                    }
+                };
+            }, []);
+
+            const renderScoreBar = (score) => {
+                const maxBlocks = 5;
+                const filledBlocks = Math.floor(score); 
+                const activeColor = Palette.ACCENT_ICE; 
+                const inactiveColor = Palette.BG_DARK; 
+                const borderColor = Palette.ACCENT_LIGHT;
+
+                const blocks = [];
+                for (let i = 1; i <= maxBlocks; i++) {
+                    const isFilled = i <= filledBlocks;
+                    blocks.push(
+                        <div 
+                            key={i} 
+                            className={`w-3 h-3 border border-[${borderColor}]`} 
+                            style={{ backgroundColor: isFilled ? activeColor : inactiveColor }}
+                        ></div>
+                    );
+                }
+
+                return (
+                    <div className="flex items-center space-x-0.5">
+                        {blocks}
+                    </div>
+                );
+            };
+
+            const scoreItems = [
+                { key: 'structure', label: '结构' },
+                { key: 'body', label: '体型' },
+                { key: 'eyes', label: '眼色素' },
+            ];
+
+
+            return (
+                <div className={`min-h-screen bg-[${Palette.BG_DARK}] pixel-font-strict pb-20 text-[${Palette.TEXT_WHITE}] relative overflow-hidden`}>
+                    
+                    {/* 自定义像素样式块 */}
+                    <style>{`
+                        /* 引入字体 */
+                        @import url('https://fonts.googleapis.com/css2?family=DotGothic16&family=Sacramento&family=ZCOOL+XiaoWei&display=swap');
+
+                        /* Primary font for ALL English, numbers, and default text (Pixel style) */
+                        .pixel-font-strict {
+                            font-family: 'DotGothic16', 'font-mono', sans-serif;
+                            text-shadow: 1px 1px 0 ${Palette.BG_HEADER_FOOTER}; 
+                        }
+
+                        /* Secondary font for descriptive/artistic Chinese text (Art style) */
+                        .design-font-text {
+                            font-family: 'ZCOOL XiaoWei', 'Microsoft YaHei', 'DotGothic16', sans-serif; 
+                            font-weight: 400; 
+                            text-shadow: 1px 1px 0 ${Palette.BG_HEADER_FOOTER}; 
+                        }
+
+                        /* 英文手写字体 */
+                        .handwritten-title {
+                            font-family: 'Sacramento', cursive;
+                            font-weight: 400; 
+                            font-style: italic; 
+                            text-shadow: -1px -1px 0 ${Palette.ACCENT_ICE}; 
+                        }
+                        
+                        /* 像素雪花分隔线的自定义样式 */
+                        .snow-separator-shadow {
+                            text-shadow: 1px 1px 0 ${Palette.BG_HEADER_FOOTER}, 
+                                        -1px -1px 0 ${Palette.BG_HEADER_FOOTER};
+                        }
+
+                        /* 像素化雪花 */
+                        .snow {
+                            position: absolute;
+                            color: ${Palette.TEXT_WHITE};
+                            text-shadow: 1px 1px ${Palette.ACCENT_LIGHT}; 
+                            z-index: 0;
+                            user-select: none;
+                        }
+                        .snow::before {
+                            content: '❄';
+                        }
+                        
+                        /* 像素风格按钮 */
+                        .pixel-button {
+                            border: 3px solid ${Palette.ACCENT_LIGHT};
+                            box-shadow: 4px 4px 0 0 ${Palette.BG_HEADER_FOOTER};
+                            transition: all 0.1s ease-in-out;
+                        }
+                        .pixel-button:hover {
+                            box-shadow: 2px 2px 0 0 ${Palette.BG_HEADER_FOOTER};
+                            transform: translate(2px, 2px);
+                            cursor: pointer;
+                        }
+                        .pixel-button:active {
+                            box-shadow: 0 0 0 0 ${Palette.BG_HEADER_FOOTER};
+                            transform: translate(4px, 4px);
+                        }
+
+                        /* 像素虚线边框 */
+                        .pixel-dotted-border {
+                            background-image: linear-gradient(to right, ${Palette.ACCENT_LIGHT} 2px, transparent 2px),
+                                              linear-gradient(to right, ${Palette.ACCENT_LIGHT} 2px, transparent 2px),
+                                              linear-gradient(to bottom, ${Palette.ACCENT_LIGHT} 2px, transparent 2px),
+                                              linear-gradient(to bottom, ${Palette.ACCENT_LIGHT} 2px, transparent 2px);
+                            background-position: top left, top right, top left, bottom left;
+                            background-size: 4px 2px, 4px 2px, 2px 4px, 2px 4px;
+                            background-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
+                            padding: 4px; 
+                            display: inline-block; 
+                        }
+                        
+                        /* 移除所有 rounded 效果 */
+                        * {
+                            border-radius: 0 !important;
+                        }
+
+                        /* Custom Scrollbar for the Gallery Modal */
+                        .gallery-scroll-container::-webkit-scrollbar {
+                            width: 8px;
+                            height: 8px;
+                        }
+                        .gallery-scroll-container::-webkit-scrollbar-track {
+                            background: #1A1A1A; 
+                        }
+                        .gallery-scroll-container::-webkit-scrollbar-thumb {
+                            background: #D4D4D4; 
+                            border: 1px solid #2A2A2A; 
+                        }
+                    `}</style>
+
+                    <div ref={snowRef} className="absolute inset-0 z-0 pointer-events-none"></div>
+                    
+                    {/* Header / Hero Section */}
+                    <header className={`relative bg-[${Palette.BG_HEADER_FOOTER}] overflow-hidden p-8 mb-12 shadow-sm z-10`}>
+                        <div className="text-left max-w-4xl mx-auto">
+                            <h1 className={`text-6xl sm:text-7xl text-[${Palette.TEXT_WHITE}] mb-0 tracking-normal leading-none handwritten-title italic`}>
+                                Patrolsnow Delicate
+                            </h1> 
+                            
+                            <div className={`flex flex-col sm:flex-row sm:items-baseline mt-1 mb-2 design-font-text ml-8`}>
+                                <span className={`text-[${Palette.ACCENT_LIGHT}] text-4xl font-medium leading-none`}>
+                                    雪巡西森
+                                </span>
+                                <span className={`text-[${Palette.ACCENT_LIGHT}] text-lg font-light sm:ml-4 leading-none mt-1 sm:mt-0`}>
+                                    • 家庭式科学繁育 • 猫咪定级展示 (Kitten Portfolio)
+                                </span>
+                            </div>
+                        </div>
+                        
+                        <div className={`absolute bottom-0 left-0 right-0 h-4 flex items-center justify-center -mb-4 z-20`}>
+                            <div className={`text-2xl text-[${Palette.ACCENT_ICE}] whitespace-nowrap overflow-hidden tracking-widest design-font-text snow-separator-shadow`} style={{ letterSpacing: '8px' }}>
+                                {"❄ • ❄ • ❄ • ❄ • ❄ • ❄ • ❄ • ❄ • ❄ • ❄ • ❄ • ❄ • ❄ • ❄ • ❄ • ❄ • ❄ • ❄ • ❄ • ❄"}
+                            </div>
+                        </div>
+
+                    </header>
+
+                    {/* Litter Info Section */}
+                    <section className="px-4 max-w-4xl mx-auto mb-6 z-10">
+                        <div className={`p-6 bg-[${Palette.BG_CARD}]`}>
+                            <h3 className={`text-xl font-extrabold text-[${Palette.TEXT_WHITE}] mb-4 pb-2 border-b-2 border-[${Palette.ACCENT_LIGHT}] design-font-text`}>
+                                ⭐ {litterInfo.litterName}
+                            </h3>
+                            <div className="flex flex-col sm:flex-row justify-between text-sm text-[#E0E0E0] font-medium space-y-4 sm:space-y-0 design-font-text">
+                                <div className="flex flex-col items-start">
+                                    <span className={`text-[${Palette.ACCENT_LIGHT}] text-xs uppercase tracking-widest`}>血统 (Pedigree)</span>
+                                    <span className="font-semibold">{litterInfo.father} x {litterInfo.mother}</span>
+                                </div>
+                                <div className="flex flex-col items-start">
+                                    <span className={`text-[${Palette.ACCENT_LIGHT}] text-xs uppercase tracking-widest`}>生日 (DOB)</span>
+                                    <span className="font-semibold">{litterInfo.birthDate}</span>
+                                </div>
+                                <div className="flex flex-col items-start">
+                                    <span className={`text-[${Palette.ACCENT_LIGHT}] text-xs uppercase tracking-widest`}>归家日 (Ready Date)</span>
+                                    <span className="font-semibold">待定</span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    {/* Parent Cat Images, Centered */}
+                    <section className="px-4 max-w-4xl mx-auto mb-12 z-10">
+                        <div className={`flex flex-col items-center bg-transparent p-4 sm:p-6`}> 
+                            <div className="flex space-x-8 mt-2 design-font-text text-sm">
+                                <div className="flex flex-col items-center">
+                                    <img 
+                                        src={litterInfo.fatherImage} 
+                                        alt="Father" 
+                                        className={`w-24 h-24 object-cover rounded-full border-3 border-[${Palette.ACCENT_ICE}]`} 
+                                        style={{ imageRendering: 'pixelated' }}
+                                    />
+                                    <span className="text-sm text-[#E0E0E0] mt-2 font-bold pixel-font-strict">{litterInfo.father}</span>
+                                </div>
+                                <div className="flex flex-col items-center">
+                                    <img 
+                                        src={litterInfo.motherImage} 
+                                        alt="Mother" 
+                                        className={`w-24 h-24 object-cover rounded-full border-3 border-[${Palette.ACCENT_ICE}]`} 
+                                        style={{ imageRendering: 'pixelated' }}
+                                    />
+                                    <span className="text-sm text-[#E0E0E0] mt-2 font-bold pixel-font-strict">{litterInfo.mother}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Kittens Main Grid */}
+                    <main className="px-4 py-6 max-w-4xl mx-auto z-10">
+                        <h2 className="text-3xl font-extrabold text-[#E0E0E0] mb-10 border-b-4 border-[#1A1A1A] pb-3 uppercase tracking-wider">
+                            <span className={`text-[${Palette.ACCENT_LIGHT}] mr-2`}>»</span>
+                            KITTENS FOR ADOPTION
+                        </h2>
+                        
+                        <div className="grid grid-cols-1 gap-12">
+                            {kittens.map((kitten, index) => {
+                                const isImageLeft = index % 2 === 0; 
+                                const flexClass = isImageLeft ? 'md:flex-row' : 'md:flex-row-reverse';
+                                const gradeClass = getGradeClass(kitten.gradeStyle);
+
+                                return (
+                                <div 
+                                    key={kitten.id} 
+                                    className={`bg-[${Palette.BG_CARD}] cursor-pointer 
+                                                flex flex-col ${flexClass} md:items-end hover:bg-[#4A4A4A] transition-all
+                                                ${kitten.status === 'sold' ? 'opacity-70 grayscale' : ''}`}
+                                    onClick={() => handleKittenSelect(kitten)} 
+                                >
+                                    
+                                    {/* 1. Image Block */}
+                                    <div className={`relative w-full md:w-1/2 aspect-[3/4] bg-[${Palette.BG_DARK}] overflow-hidden flex-shrink-0`}>
+                                        <div className="absolute inset-0 pixel-dotted-border"></div>
+                                        <img 
+                                            src={kitten.image} 
+                                            alt={kitten.name} 
+                                            className="w-full h-full object-cover transition-transform duration-300"
+                                            onError={(e) => { e.target.onerror = null; e.target.src = 'https://placehold.co/800x1067/4B5563/D1F5DB?text=IMAGE' }}
+                                            style={{ imageRendering: 'pixelated' }} 
+                                        />
+                                        {kitten.status === 'sold' && (
+                                            <div className={`absolute inset-0 bg-[${Palette.BG_HEADER_FOOTER}]/60 flex items-center justify-center`}>
+                                                <span className={`text-white font-extrabold text-2xl border-4 border-[${Palette.ACCENT_LIGHT}] bg-[${Palette.BG_DARK}] px-6 py-2 transform rotate-[-5deg] pixel-font-strict`}>SOLD!</span>
+                                            </div>
+                                        )}
+                                    </div>
+                                    
+                                    {/* 2. Text Block */}
+                                    <div className="p-4 sm:p-6 w-full md:w-1/2 flex flex-col justify-between">
+                                        
+                                        <div className="flex justify-between items-end mb-4 pb-4 border-b-2 border-gray-700">
+                                            <h3 className={`text-3xl font-extrabold text-[${Palette.TEXT_WHITE}] truncate tracking-tight design-font-text`}>{kitten.name}</h3>
+                                            <span className={`text-2xl font-extrabold text-[${Palette.ACCENT_LIGHT}] ml-4 pixel-font-strict`}>{kitten.status !== 'sold' ? kitten.price : ''}</span>
+                                        </div>
+                                        
+                                        {/* Score Matrix */}
+                                        <div className={`text-sm mb-4 space-y-1 design-font-text`}>
+                                            {scoreItems.map(({ key, label }) => (
+                                                <div key={key} className={`flex justify-between items-center text-[${Palette.ACCENT_LIGHT}]`}>
+                                                    <div className={`text-sm px-2 py-0.5 border border-[${Palette.ACCENT_ICE}] bg-[${Palette.BG_DARK}] font-medium text-[${Palette.ACCENT_ICE}]`}>
+                                                        {label}
+                                                    </div>
+                                                    <div className="flex items-center space-x-2">
+                                                        {renderScoreBar(kitten.scores[key])}
+                                                        <span className="text-sm font-extrabold text-[${Palette.TEXT_WHITE}]">
+                                                            {kitten.scores[key].toFixed(1)} / 5
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            ))}
+                                            
+                                            {/* Final Grade Result */}
+                                            <div className="pt-3 mt-2 border-t border-gray-700 flex justify-end items-center">
+                                                <span className={`text-lg font-extrabold px-3 py-1 border-2 pixel-font-strict ${gradeClass}`}>
+                                                    {kitten.grade.toUpperCase()} ({kitten.gradeStyle.toUpperCase()})
+                                                </span>
+                                            </div>
+
+                                        </div>
+
+                                        <p className={`text-sm text-[${Palette.TEXT_WHITE}] leading-relaxed mb-4 design-font-text text-left`}>
+                                            {kitten.description}
+                                        </p>
+
+                                        <div className="flex flex-wrap gap-2 mb-4 justify-start">
+                                            {kitten.features.map((feature, i) => (
+                                            <span key={i} className={`text-xs bg-[${Palette.BG_DARK}] text-[${Palette.ACCENT_LIGHT}] px-2 py-0.5 font-medium border border-[${Palette.ACCENT_LIGHT}] shadow-sm design-font-text`}>
+                                                {feature}
+                                            </span>
+                                            ))}
+                                        </div>
+
+                                        <div className="flex justify-between items-center text-sm text-gray-400 mt-auto pixel-font-strict">
+                                            <span className={`font-semibold text-[${Palette.TEXT_WHITE}]`}>{kitten.breed}</span>
+                                            <span className={`px-2 py-0.5 text-xs font-extrabold border-2 border-[${Palette.BG_DARK}] ${kitten.gender === '弟弟' ? 'bg-[#B0C4DE] text-black' : 'bg-[#D4D4D4] text-black'}`}>
+                                                {kitten.gender}
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                );
+                            })}
+                        </div>
+                    </main>
+
+                    {/* Modal Detail View */}
+                    {selectedKitten && (
+                        <div className={`fixed inset-0 z-50 flex items-center justify-center p-0 sm:p-4 bg-[${Palette.BG_HEADER_FOOTER}]/90 animate-in fade-in duration-200`}>
+                            <div className={`bg-[${Palette.BG_DARK}] w-full h-full max-w-lg lg:max-w-xl max-h-full overflow-y-auto relative text-[${Palette.TEXT_WHITE}] gallery-scroll-container`}>
+                                
+                                {/* Close Button */}
+                                <button 
+                                    onClick={() => setSelectedKitten(null)}
+                                    className={`fixed top-4 right-4 z-40 bg-[${Palette.BG_DARK}] p-2 text-[${Palette.TEXT_WHITE}] hover:bg-[${Palette.ACCENT_LIGHT}] hover:text-[${Palette.BG_HEADER_FOOTER}] border-2 border-[${Palette.ACCENT_LIGHT}] pixel-font-strict`}
+                                    style={{ padding: '6px 10px', lineHeight: '1' }} 
+                                >
+                                    ✖ Close
+                                </button>
+                                
+                                {/* Gallery Title/Header */}
+                                <div className={`sticky top-0 p-4 bg-[${Palette.BG_DARK}] z-20 border-b-2 border-[${Palette.ACCENT_LIGHT}] text-center`}>
+                                    <h2 className={`text-2xl font-extrabold text-[${Palette.TEXT_WHITE}] design-font-text`}>
+                                        {selectedKitten.name} 相册集 ({selectedKitten.gallery.length}张)
+                                    </h2>
+                                </div>
+
+                                {/* Long Picture Container */}
+                                <div className="flex flex-col w-full">
+                                    {selectedKitten.gallery.map((url, index) => (
+                                        <div 
+                                            key={index} 
+                                            className="w-full bg-black flex-shrink-0"
+                                        >
+                                            <img 
+                                                src={url} 
+                                                alt={`${selectedKitten.name} photo ${index + 1}`} 
+                                                className="w-full h-auto object-cover block"
+                                                onError={(e) => { e.target.onerror = null; e.target.src = 'https://placehold.co/800x600/4B5563/D1F5DB?text=IMAGE' }}
+                                                style={{ imageRendering: 'pixelated' }}
+                                            />
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        </div>
+                    )}
+
+                    {/* Footer / Contact Area */}
+                    <footer className={`bg-[${Palette.BG_HEADER_FOOTER}] text-white pt-10 pb-8 px-6 mt-12 z-10 border-t-4 border-[${Palette.ACCENT_LIGHT}]`}>
+                        <div className="max-w-4xl mx-auto text-center">
+                            <h3 className={`font-extrabold text-white text-3xl mb-4 border-b-2 border-[${Palette.ACCENT_LIGHT}] inline-block pb-1`}>
+                                💬 CONTACT ADOPTION
+                            </h3>
+                            <p className={`text-[${Palette.ACCENT_LIGHT}] mb-6 mt-2 text-sm design-font-text`}>获取更多信息、视频和照片，请添加繁育人微信。</p>
+                            
+                            <div className={`bg-[${Palette.BG_CARD}] p-4 flex flex-col sm:flex-row items-center justify-between max-w-sm mx-auto mb-8 space-y-4 sm:space-y-0 pixel-font-strict`}>
+                                <div className="flex items-center gap-3">
+                                    <div className={`bg-[#D4D4D4] p-2 text-[${Palette.TEXT_DARK}] border-2 border-[#1A1A1A]`} style={{ padding: '6px' }}>
+                                        <span className="text-xl">Ⓦ</span>
+                                    </div>
+                                    <div className="text-left text-[#E0E0E0]">
+                                        <div className={`text-xs text-[${Palette.ACCENT_LIGHT}] font-medium`}>WeChat ID:</div>
+                                        <div className="text-xl font-extrabold tracking-wide">{wechatId}</div>
+                                    </div>
+                                </div>
+                                <button 
+                                    onClick={copyToClipboard}
+                                    className={`px-3 py-2 transition-colors font-extrabold text-sm sm:ml-4 w-full sm:w-auto pixel-button 
+                                                ${copied 
+                                                    ? `bg-[${Palette.ACCENT_LIGHT}] text-[${Palette.TEXT_DARK}] border-[#999999]` 
+                                                    : `bg-[#999999] text-[${Palette.TEXT_DARK}] border-[#666666] hover:bg-[#A9A9A9]`}
+                                                `}
+                                >
+                                    {copied ? '✔ COPIED' : '📋 COPY ID'}
+                                </button>
+                            </div>
+
+                            <div className={`flex justify-center gap-8 text-[${Palette.ACCENT_LIGHT}] mt-8 text-xl`}>
+                                <a href="#" className="hover:text-white transition-colors">📷</a>
+                                <a href="#" className="hover:text-white transition-colors">❤</a>
+                            </div>
+                            <div className="mt-10 text-xs text-gray-500">
+                                © 2025 Patrolsnow Cattery. All Rights Reserved.
+                            </div>
+                        </div>
+                    </footer>
+                </div>
+            );
+        };
+
+        // 渲染 App 组件到 'root' 元素
+        const container = document.getElementById('root');
+        const root = ReactDOM.createRoot(container);
+        root.render(<App />); 
+    </script>
+</body>
+</html>
